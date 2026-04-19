@@ -22,6 +22,42 @@ func init() {
 		Run:   account.GetMe,
 	})
 
+	billCmd := &cobra.Command{
+		Use:   "bill",
+		Short: "Manage your bills",
+	}
+	accountCmd.AddCommand(billCmd)
+
+	billListCmd := withFilterFlag(&cobra.Command{
+		Use:     "list",
+		Aliases: []string{"ls"},
+		Short:   "List your bills",
+		Run:     account.ListBills,
+	})
+	billListCmd.Flags().StringVar(&account.BillListFilter.Category, "category", "", "Filter bills by category")
+	billListCmd.Flags().StringVar(&account.BillListFilter.DateFrom, "date-from", "", "Filter bills created on or after this RFC3339 datetime")
+	billListCmd.Flags().StringVar(&account.BillListFilter.DateTo, "date-to", "", "Filter bills created on or before this RFC3339 datetime")
+	billListCmd.Flags().IntVar(&account.BillListFilter.OrderID, "order-id", 0, "Filter bills by order ID")
+	billCmd.AddCommand(billListCmd)
+
+	billCmd.AddCommand(&cobra.Command{
+		Use:   "get <bill_id>",
+		Short: "Get details of a bill",
+		Args:  cobra.ExactArgs(1),
+		Run:   account.GetBill,
+	})
+
+	billExportCmd := &cobra.Command{
+		Use:   "export",
+		Short: "Export a bundle of bills",
+		Run:   account.ExportBills,
+	}
+	billExportCmd.Flags().StringVar(&account.BillExportSpec.ArchiveType, "archive-type", "zip", "Archive type for the export (zip, csv)")
+	billExportCmd.Flags().StringVar(&account.BillExportSpec.StartDate, "start-date", "", "Start interval for the export (RFC3339 datetime)")
+	billExportCmd.Flags().StringVar(&account.BillExportSpec.EndDate, "end-date", "", "End interval for the export (RFC3339 datetime)")
+	billExportCmd.Flags().StringSliceVar(&account.BillExportSpec.IDs, "id", nil, "Bill ID to export (repeatable)")
+	billCmd.AddCommand(billExportCmd)
+
 	// Commands to manage SSH keys
 	sshKeysCmd := &cobra.Command{
 		Use:   "ssh-key",

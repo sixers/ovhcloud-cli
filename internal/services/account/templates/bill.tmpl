@@ -1,0 +1,13 @@
+🧾 Bill {{index .Result "billId"}}
+=======
+
+**Category**: {{index .Result "category"}}
+**Date**: {{index .Result "date"}}
+**Order ID**: {{index .Result "orderId"}}
+**Price without tax**: {{index .Result "priceWithoutTax" "text"}}
+**Tax**: {{index .Result "tax" "text"}}
+**Price with tax**: {{index .Result "priceWithTax" "text"}}
+
+{{with index .Result "pdfUrl"}}[PDF URL]({{.}})
+{{end}}{{with index .Result "url"}}[Invoice URL]({{.}})
+{{end}}

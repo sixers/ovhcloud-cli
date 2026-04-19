@@ -31,6 +31,7 @@ Manage your account
 
 * [ovhcloud](ovhcloud.md)	 - CLI to manage your OVHcloud services
 * [ovhcloud account api](ovhcloud_account_api.md)	 - Manage your API credentials
+* [ovhcloud account bill](ovhcloud_account_bill.md)	 - Manage your bills
 * [ovhcloud account get](ovhcloud_account_get.md)	 - Retrieve basic personal information
 * [ovhcloud account ssh-key](ovhcloud_account_ssh-key.md)	 - Manage your SSH keys
 
